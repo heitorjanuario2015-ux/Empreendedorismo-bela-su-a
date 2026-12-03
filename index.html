@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Empreendedorismo Bela Suíça — Januário</title>
+  <style>
+    :root {
+      --bg-grad: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #0f2922 100%);
+      --card-bg: rgba(255, 255, 255, 0.96);
+      --primary: #10b981;
+      --primary-dark: #059669;
+      --accent: #f59e0b;
+      --text-dark: #1e293b;
+      --text-muted: #64748b;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      margin: 0;
+      background: var(--bg-grad);
+      background-attachment: fixed;
+      color: #f8fafc;
+      padding-bottom: 120px;
+    }
+
+    header {
+      text-align: center;
+      padding: 28px 16px 20px;
+      background: radial-gradient(circle at top, rgba(16, 185, 129, 0.22), transparent 70%);
+    }
+
+    .badge-local {
+      display: inline-block;
+      background: rgba(16, 185, 129, 0.2);
+      border: 1px solid #10b981;
+      color: #6ee7b7;
+      font-size: 12px;
+      font-weight: bold;
+      padding: 4px 12px;
+      border-radius: 20px;
+      margin-bottom: 10px;
+    }
+
+    header h1 {
+      margin: 0 0 8px;
+      font-size: 24px;
+      letter-spacing: 0.5px;
+      color: #ffffff;
+    }
+
+    header p {
+      max-width: 650px;
+      margin: 0 auto;
+      font-size: 14px;
+      line-height: 1.5;
+      color: #cbd5e1;
+    }
+
+    .container {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 0 14px;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 10px 2px 16px;
+      scrollbar-width: none;
+    }
+    .tabs::-webkit-scrollbar { display: none; }
+
+    .tab-btn {
+      background: rgba(255, 255, 255, 0.1);
+      color: #e2e8f0;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      padding: 8px 14px;
+      border-radius: 20px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: 0.2s;
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: #064e3b;
+      border-color: var(--primary);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 14px;
+    }
+
+    .card {
+      background: var(--card-bg);
+      color: var(--text-dark);
+      border-radius: 14px;
+      padding: 16px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .card.hidden {
+      display: none;
+    }
+
+    .cat-tag {
+      font-size: 11px;
+      font-weight: bold;
+      text-transform: uppercase;
+      color: var(--primary-dark);
+      margin-bottom: 6px;
+    }
+
+    .card h3 {
+      margin: 0 0 6px;
+      font-size: 17px;
+    }
+
+    .card p {
+      margin: 0 0 12px;
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.4;
+    }
+
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-top: 1px solid #e2e8f0;
+      padding-top: 10px;
+    }
+
+    .price {
+      font-weight: 800;
+      font-size: 15px;
+      color: #0f172a;
+    }
+
+    .qty-control {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: #f1f5f9;
+      padding: 4px 8px;
+      border-radius: 8px;
+    }
+
+    .qty-btn {
+      background: #cbd5e1;
+      border: none;
+      width: 26px;
+      height: 26px;
+      border-radius: 6px;
+      font-weight: bold;
+      font-size: 16px;
+      cursor: pointer;
+      color: #0f172a;
+    }
+
+    .qty-btn.plus {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .qty-val {
+      font-weight: bold;
+      min-width: 18px;
+      text-align: center;
+      font-size: 14px;
+    }
+
+    .promo-box {
+      background: rgba(255, 255, 255, 0.96);
+      color: var(--text-dark);
+      border-radius: 14px;
+      padding: 16px;
+      margin-top: 20px;
+      border-left: 6px solid var(--accent);
+    }
+
+    .promo-box h2 {
+      margin: 0 0 10px;
+      font-size: 17px;
+      color: #b45309;
+    }
+
+    .promo-options {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .promo-option {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      padding: 10px;
+      border-radius: 8px;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .combo-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: #0f172a;
+      border-top: 2px solid var(--primary);
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 -4px 20px rgba(0,0,0,0.4);
+      z-index: 99;
+    }
+
+    .combo-info {
+      font-size: 13px;
+    }
+
+    .combo-total {
+      font-size: 18px;
+      font-weight: 800;
+      color: #34d399;
+    }
+
+    .old-price {
+      text-decoration: line-through;
+      color: #94a3b8;
+      font-size: 13px;
+      margin-right: 6px;
+    }
+
+    .whats-area {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 4px;
+    }
+
+    .whats-num {
+      font-size: 11px;
+      font-weight: 700;
+      color: #cbd5e1;
+      letter-spacing: 0.3px;
+    }
+
+    .whats-btn {
+      background: #25d366;
+      color: #052e16;
+      border: none;
+      padding: 11px 16px;
+      border-radius: 10px;
+      font-weight: 800;
+      font-size: 14px;
+      cursor: pointer;
+      white-space: nowrap;
+      box-shadow: 0 4px 12px rgba(37, 211, 102, 0.35);
+    }
+
+    footer {
+      text-align: center;
+      font-size: 12px;
+      color: #94a3b8;
+      margin-top: 22px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="badge-local">Exclusivo Bela Suíça • Região Sul de Londrina - PR</div>
+    <h1>EMPREENDEDORISMO NA BELA SUÍÇA</h1>
+    <p>Oi, vizinhos! Sou o <strong>Januário (12 anos)</strong> e estou trabalhando com muito capricho e pontualidade para facilitar o seu dia e aprender na prática sobre empreendedorismo!</p>
+  </header>
+
+  <div class="container">
+    <div class="tabs">
+      <button type="button" class="tab-btn active" onclick="filtrar('todos', this)">Todos os Serviços</button>
+      <button type="button" class="tab-btn" onclick="filtrar('airsoft', this)">Airsoft & Games</button>
+      <button type="button" class="tab-btn" onclick="filtrar('garagem', this)">Garagem</button>
+      <button type="button" class="tab-btn" onclick="filtrar('doces', this)">Doces & Bebidas</button>
+      <button type="button" class="tab-btn" onclick="filtrar('livros', this)">Livros</button>
+    </div>
+
+    <div class="grid" id="lista-servicos"></div>
+
+    <div class="promo-box">
+      <h2>PROMOÇÃO PARA VIZINHOS (Escolha seu desconto)</h2>
+      <div class="promo-options">
+        <label class="promo-option">
+          <input type="radio" name="promo" value="40" checked onchange="atualizarCombo()">
+          <span><strong>1.º Serviço:</strong> 40% OFF EM TUDO!</span>
+        </label>
+        <label class="promo-option">
+          <input type="radio" name="promo" value="20" onchange="atualizarCombo()">
+          <span><strong>2.º Serviço:</strong> 20% OFF postando foto no Instagram</span>
+        </label>
+        <label class="promo-option">
+          <input type="radio" name="promo" value="doces" onchange="atualizarCombo()">
+          <span><strong>3.º Serviço:</strong> Caixa com 10 docinhos grátis!</span>
+        </label>
+        <label class="promo-option">
+          <input type="radio" name="promo" value="0" onchange="atualizarCombo()">
+          <span>Sem desconto promocional</span>
+        </label>
+      </div>
+    </div>
+
+    <footer>
+      Atendimento exclusivo para moradores da Bela Suíça e região sul de Londrina, Paraná.
+    </footer>
+  </div>
+
+  <div class="combo-bar">
+    <div class="combo-info">
+      <div id="resumo-itens">Nenhum serviço selecionado</div>
+      <div id="valor-box" class="combo-total">R$ 0,00</div>
+    </div>
+    <div class="whats-area">
+      <span class="whats-num">WhatsApp: 43-996587387</span>
+      <button type="button" class="whats-btn" onclick="enviarWhatsApp()">Pedir no WhatsApp</button>
+    </div>
+  </div>
+
+  <script>
+    const servicos = [
+      {
+        id: 'airsoft',
+        categoria: 'airsoft',
+        catNome: 'Airsoft & Games',
+        titulo: 'Aluguel de Airsoft (M4) — Por Pente',
+        desc: 'Suporta 260 BBs brancas. Inclui óculos e máscaras táticas, 15 alvos, mira holográfica e faca falsa!',
+        preco: 10,
+        unidade: '/pente',
+        qtd: 0
+      },
+      {
+        id: 'fortnite',
+        categoria: 'airsoft',
+        catNome: 'Airsoft & Games',
+        titulo: 'Aulas de Fortnite (Mira e Construção)',
+        desc: 'Treino prático para melhorar edição, mira e noção de jogo.',
+        preco: 10,
+        unidade: '/hora',
+        qtd: 0
+      },
+      {
+        id: 'lavagem',
+        categoria: 'garagem',
+        catNome: 'Garagem',
+        titulo: 'Lavagem de Carros na sua Garagem',
+        desc: 'Lavagem feita direto na sua garagem com capricho e pontualidade.',
+        preco: 25,
+        unidade: '/carro',
+        qtd: 0
+      },
+      {
+        id: 'quebra',
+        categoria: 'doces',
+        catNome: 'Doces & Bebidas',
+        titulo: 'Quebra-quebra de Chocolate & Bolacha de Natal',
+        desc: 'Doces caseiros especiais para encomenda.',
+        preco: 18,
+        unidade: '/kit',
+        qtd: 0
+      },
+      {
+        id: 'soda',
+        categoria: 'doces',
+        catNome: 'Doces & Bebidas',
+        titulo: 'Soda Italiana 500 ml (Com ou sem energético)',
+        desc: 'Copo de 500 ml refrescante, feito na hora nos sabores disponíveis.',
+        preco: 15,
+        unidade: '/copo 500ml',
+        qtd: 0
+      },
+      {
+        id: 'livros',
+        categoria: 'livros',
+        catNome: 'Livros',
+        titulo: 'Aluguel de Livros para Leitura',
+        desc: 'Diário de um Banana, Bíblias, Capitão Cueca, Crocotives, Diário do Roley e muito mais.',
+        preco: 15,
+        unidade: '/semana',
+        qtd: 0
+      }
+    ];
+
+    function renderizar() {
+      const container = document.getElementById('lista-servicos');
+      container.innerHTML = '';
+
+      servicos.forEach((item, index) => {
+        const card = document.createElement('div');
+        card.className = 'card';
+        card.dataset.cat = item.categoria;
+
+        card.innerHTML = `
+          <div>
+            <div class="cat-tag">${item.catNome}</div>
+            <h3>${item.titulo}</h3>
+            <p>${item.desc}</p>
+          </div>
+          <div class="card-footer">
+            <span class="price">R$ ${item.preco.toFixed(2).replace('.', ',')} <small>${item.unidade}</small></span>
+            <div class="qty-control">
+              <button type="button" class="qty-btn" onclick="alterarQtd(${index}, -1)">-</button>
+              <span class="qty-val" id="qtd-${index}">${item.qtd}</span>
+              <button type="button" class="qty-btn plus" onclick="alterarQtd(${index}, 1)">+</button>
+            </div>
+          </div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    function filtrar(categoria, botao) {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      botao.classList.add('active');
+
+      document.querySelectorAll('.card').forEach(card => {
+        if (categoria === 'todos' || card.dataset.cat === categoria) {
+          card.classList.remove('hidden');
+        } else {
+          card.classList.add('hidden');
+        }
+      });
+    }
+
+    function alterarQtd(index, delta) {
+      servicos[index].qtd = Math.max(0, servicos[index].qtd + delta);
+      document.getElementById(`qtd-${index}`).innerText = servicos[index].qtd;
+      atualizarCombo();
+    }
+
+    function atualizarCombo() {
+      let totalBruto = 0;
+      let totalItens = 0;
+
+      servicos.forEach(s => {
+        totalBruto += s.preco * s.qtd;
+        totalItens += s.qtd;
+      });
+
+      const promoSelecionada = document.querySelector('input[name="promo"]:checked').value;
+      const resumoEl = document.getElementById('resumo-itens');
+      const valorEl = document.getElementById('valor-box');
+
+      if (totalItens === 0) {
+        resumoEl.innerText = 'Nenhum serviço selecionado';
+        valorEl.innerHTML = 'R$ 0,00';
+        return;
+      }
+
+      resumoEl.innerText = `${totalItens} ${totalItens === 1 ? 'item no combo' : 'itens no combo'}`;
+
+      if (promoSelecionada === '40' || promoSelecionada === '20') {
+        const desconto = Number(promoSelecionada) / 100;
+        const totalFinal = totalBruto * (1 - desconto);
+        valorEl.innerHTML = `<span class="old-price">R$ ${totalBruto.toFixed(2).replace('.', ',')}</span> R$ ${totalFinal.toFixed(2).replace('.', ',')}`;
+      } else if (promoSelecionada === 'doces') {
+        valorEl.innerHTML = `R$ ${totalBruto.toFixed(2).replace('.', ',')} <small style="font-size:12px;">+ 10 docinhos</small>`;
+      } else {
+        valorEl.innerHTML = `R$ ${totalBruto.toFixed(2).replace('.', ',')}`;
+      }
+    }
+
+    function enviarWhatsApp() {
+      const selecionados = servicos.filter(s => s.qtd > 0);
+      if (selecionados.length === 0) {
+        alert('Escolha pelo menos 1 serviço clicando no botão "+" antes de enviar!');
+        return;
+      }
+
+      let totalBruto = 0;
+      let listaTexto = '';
+
+      selecionados.forEach(s => {
+        const sub = s.preco * s.qtd;
+        totalBruto += sub;
+        listaTexto += `• ${s.qtd}x ${s.titulo} (R$ ${sub.toFixed(2).replace('.', ',')})\n`;
+      });
+
+      const promo = document.querySelector('input[name="promo"]:checked').value;
+      let textoPromo = '';
+      let valorFinalTexto = `R$ ${totalBruto.toFixed(2).replace('.', ',')}`;
+
+      if (promo === '40') {
+        const final = totalBruto * 0.6;
+        textoPromo = 'Promoção: 1.º Serviço (40% OFF)';
+        valorFinalTexto = `R$ ${final.toFixed(2).replace('.', ',')} (com 40% OFF)`;
+      } else if (promo === '20') {
+        const final = totalBruto * 0.8;
+        textoPromo = 'Promoção: 2.º Serviço (20% OFF postando no Instagram)';
+        valorFinalTexto = `R$ ${final.toFixed(2).replace('.', ',')} (com 20% OFF)`;
+      } else if (promo === 'doces') {
+        textoPromo = 'Promoção: 3.º Serviço (+ Caixa com 10 docinhos grátis!)';
+      } else {
+        textoPromo = 'Sem promoção aplicada';
+      }
+
+      const mensagem = `Olá, Januário! Vim pelo site *Empreendedorismo na Bela Suíça* e montei este combo:\n\n${listaTexto}\n${textoPromo}\n*Total estimado: ${valorFinalTexto}*\n\nPodemos combinar um horário?`;
+      const url = `https://wa.me/5543996587387?text=${encodeURIComponent(mensagem)}`;
+
+      window.location.href = url;
+    }
+
+    renderizar();
+  </script>
+</body>
+</html>
